@@ -1,52 +1,45 @@
-# ❤️ Kalp Hastalığı Risk Tahmin Projesi
+# Kalp Hastalığı Risk Tahmini
 
-Bu proje, makine öğrenmesi algoritmaları kullanılarak bireylerin klinik ve demografik verilerine dayanarak kalp hastalığı taşıma risklerini önceden tahmin etmeyi amaçlayan bir veri bilimi çalışmasıdır.
+Klinik verilerden kalp hastalığı riskini tahmin eden makine öğrenmesi projesi. Dört sınıflandırma modeli karşılaştırılır, seçilen model Streamlit arayüzüyle kullanılır.
 
-Özellikle erken teşhisin hayati önem taşıdığı sağlık sektöründe, veriye dayalı karar destek sistemlerinin nasıl kurgulanabileceğini göstermek amacıyla geliştirilmiştir.
+> Eğitim amaçlıdır. Tıbbi teşhis veya doktor tavsiyesi yerine geçmez.
 
----
+## Sonuçlar
 
-## 📂 Proje İçeriği ve Dosya Yapısı
+Tekrarlar temizlendikten sonra 302 kayıt kaldı, 61 kayıt test için ayrıldı.
 
-Proje reposunda yer alan temel bileşenler şunlardır:
+| Model | Çapraz doğrulama | Test doğruluğu | Test F1 | ROC-AUC |
+|---|---|---|---|---|
+| Logistic Regression | 0,838 | 0,803 | 0,824 | 0,871 |
+| Random Forest | 0,842 | 0,770 | 0,788 | 0,874 |
+| Gradient Boosting | 0,826 | 0,721 | 0,746 | 0,826 |
+| **SVM (seçilen)** | **0,850** | 0,770 | 0,794 | 0,842 |
 
-* **`kalp_hastaligi_risk_tahmin_projesi.zip`**: Veri ön işleme, model eğitimi ve tahminleme adımlarını içeren ana Python kodlarını ve Jupyter Notebook dosyalarını barındırır.
-* **`archive.zip`**: Makine öğrenmesi modelinin eğitilmesi ve test edilmesi için kullanılan, klinik özellikleri (yaş, cinsiyet, kan basıncı, kolesterol vb.) içeren ham veri setidir.
-* **`Ilhan_Yigit_Kocadere_Kalp_Hastaligi_Risk_Tahmin_Poster_50x70.pdf`**: Projenin çıkış noktasını, kullanılan metodolojiyi, veri görselleştirmelerini ve elde edilen model başarı oranlarını özetleyen 50x70 cm boyutundaki akademik sunum posteridir.
+SVM en yüksek çapraz doğrulama ortalamasına göre seçildi. Test kümesinde Logistic Regression daha yüksek doğruluk verdi. Test kümesi küçük olduğu için farklar temkinli yorumlanmalı.
 
----
+## Dosyalar
 
-## 🚀 Kullanılan Teknolojiler ve Kütüphaneler
+`kalp hastalığı proje/` klasöründe:
 
-Veri bilimi ve makine öğrenmesi süreçleri için endüstri standardı Python kütüphaneleri kullanılmıştır:
+- `kalp_hastaligi_risk_tahmin_projesi.zip`: kodlar, eğitilmiş model ve raporlar
+- `archive.zip`: ham veri seti (`heart.csv`)
+- `Ilhan_Yigit_Kocadere_Kalp_Hastaligi_Risk_Tahmin_Poster_50x70.pdf`: akademik poster
 
-* **Dil:** Python 3.x
-* **Veri Analizi & Manipülasyon:** Pandas, NumPy
-* **Makine Öğrenmesi & Modelleme:** Scikit-Learn (Sınıflandırma algoritmaları, metrik hesaplamaları)
-* **Görselleştirme:** Matplotlib, Seaborn
+## Çalıştırma
 
----
+Proje zip'ini çıkar, klasörde terminal aç:
 
-## 📈 Metodoloji ve İşlem Adımları
+```bash
+pip install -r requirements.txt
+python 03_veri_temizle.py
+python 04_model_egit.py
+streamlit run app.py
+```
 
-Proje geliştirilirken aşağıdaki standart Veri Bilimi yaşam döngüsü takip edilmiştir:
+## Teknolojiler
 
-1. **Veri Ön İşleme (Data Preprocessing):** `archive.zip` içerisindeki veri seti içe aktarılmış; eksik değerler (missing values) ve aykırı değerler (outliers) temizlenerek model için uygun formata getirilmiştir.
-2. **Keşifsel Veri Analizi (EDA):** Özellikler arasındaki korelasyonlar, hedef değişken (kalp hastalığı var/yok) ile ilişkiler çeşitli grafiklerle analiz edilmiştir.
-3. **Model Eğitimi (Model Training):** Veri seti Eğitim (Train) ve Test setlerine ayrılmıştır. Karar Ağaçları (Decision Trees), Lojistik Regresyon (Logistic Regression) veya Rastgele Orman (Random Forest) gibi çeşitli sınıflandırma modelleri eğitilmiştir.
-4. **Değerlendirme (Evaluation):** Doğruluk (Accuracy), Kesinlik (Precision) ve Duyarlılık (Recall) gibi sınıflandırma metrikleriyle modellerin performansı ölçülmüş, en yüksek başarıyı veren model seçilmiştir.
+Python, pandas, NumPy, scikit-learn, Matplotlib, Streamlit
 
----
+## Geliştirici
 
-## 📋 Akademik Poster Sunumu
-
-Depoda yer alan PDF formatındaki poster, projenin sadece teknik bir kod yığınından ibaret olmadığını, aynı zamanda akademik sunum teknikleriyle ifade edilebildiğini gösterir. Modellerin başarı grafikleri ve projenin sağlık sektörüne potansiyel katkıları poster içerisinde detaylandırılmıştır.
-
----
-
-## 👨‍💻 Geliştirici
-
-**İlhan Yiğit Kocadere**  
-*Kapadokya Üniversitesi - Yönetim Bilişim Sistemleri 
-- [LinkedIn Profilim]: (linkedin.com/in/ilhan-yiğit-kocadere-b0a0ab32a/)
-- [GitHub Profilim]: (https://github.com/illllhaan)
+İlhan Yiğit Kocadere, Kapadokya Üniversitesi, Yönetim Bilişim Sistemleri
